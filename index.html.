@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Gold</title>
+<style>
+body {
+  background: #101010;
+  color: gold;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+h1 { margin-top: 50px; }
+button {
+  background: gold;
+  color: black;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+  margin: 10px;
+}
+video, canvas {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+}
+p { color: white; }
+</style>
+</head>
+<body>
+<h1>🎁 FREE GOLD</h1>
+<h2>Розыгрыш призов!</h2>
+<p>Участвуй в розыгрыше и получи шанс выиграть приз!</p>
+<p>При желании ты можешь сделать фотографию.
+Она будет отправлена организатору только после твоего подтверждения.</p>
+
+<button onclick="startCamera()">Включить камеру</button>
+<br>
+<video id="video" autoplay playsinline hidden></video>
+<br>
+<button id="capture" onclick="takePhoto()" hidden>Сделать фото</button>
+<canvas id="canvas" hidden></canvas>
+<p id="status"></p>
+
+<script>
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" }
+    });
+    const video = document.getElementById("video");
+    video.srcObject = stream;
+    video.hidden = false;
+    document.getElementById("capture").hidden = false;
+  } catch(e) {
+    alert("Не удалось получить доступ к камере");
+  }
+}
+function takePhoto() {
+  const video = document.getElementById("video");
+  const canvas = document.getElementById("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video,0,0);
+  canvas.hidden = false;
+  document.getElementById("status").innerText =
+    "Фото сделано. Оно пока никуда не отправлено.";
+}
+</script>
+</body>
+</html>
